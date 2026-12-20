@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Michel Aatz — Correspondances & œuvres</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2eb;
+      --card: #fffdf8;
+      --ink: #252820;
+      --muted: #6b6b60;
+      --line: #ded9cc;
+      --green: #2f5c4a;
+      --green-soft: #e6eee8;
+      --rust: #a74e35;
+      --rust-soft: #f4e8e2;
+      --gold: #a8772e;
+      --shadow: 0 10px 32px rgb(52 46 31 / 6%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .shell { max-width: 1280px; margin: auto; padding: 0 28px 56px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: white; font-family: Georgia, serif; font-size: 19px; }
+    .brand-name { font: 600 15px Georgia, serif; letter-spacing: .01em; }
+    .brand-art { position: relative; isolation: isolate; flex: 0 0 352px; height: 212px; overflow: hidden; border: 1px solid rgb(47 92 74 / 22%); border-radius: 104px 20px 104px 20px; background: var(--green); box-shadow: var(--shadow); }
+    .brand-art-score { position: absolute; inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); object-fit: cover; filter: sepia(.22) brightness(.72); transform: scale(1.5); }
+    .brand-art::after { position: absolute; inset: 0; z-index: 1; content: ""; background: linear-gradient(90deg, transparent 38%, rgb(47 92 74 / 78%) 100%); }
+    .brand-art-portrait { position: absolute; left: -10px; bottom: -16%; z-index: 2; width: 184px; height: 126%; border-right: 2px solid rgb(255 255 255 / 80%); background: white; object-fit: cover; object-position: center 20%; box-shadow: 10px 0 18px rgb(0 0 0 / 18%); }
+    .brand-art-name { position: absolute; top: 50%; right: 24px; z-index: 3; transform: translateY(-50%); color: white; font: 600 16px Georgia, serif; letter-spacing: .08em; text-align: right; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 32px; align-items: end; padding: 54px 0 34px; }
+    .eyebrow { color: var(--rust); font-size: 11px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 10px 0 12px; font: 500 clamp(36px, 5vw, 58px)/1.03 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    .hero p { max-width: 720px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .hero-note { border-left: 2px solid var(--gold); padding: 3px 0 3px 16px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .hero-note strong { display: block; color: var(--ink); margin-bottom: 5px; }
+    .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 18px; }
+    .search-wrap { position: relative; flex: 1 1 260px; max-width: 460px; }
+    .search-wrap::before { content: "⌕"; position: absolute; top: 8px; left: 13px; color: var(--muted); font-size: 22px; }
+    .search { width: 100%; padding: 12px 14px 12px 40px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: var(--card); outline: none; }
+    .search:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgb(47 92 74 / 12%); }
+    select { min-width: 155px; padding: 11px 34px 11px 12px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: var(--card); }
+    .nav { display: flex; gap: 4px; padding: 5px; margin: 0 0 24px; overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; background: rgb(255 253 248 / 55%); }
+    .nav button { white-space: nowrap; border: 0; border-radius: 6px; padding: 10px 17px; color: var(--muted); background: transparent; font-size: 13px; font-weight: 650; }
+    .nav button[aria-selected="true"] { color: white; background: var(--green); }
+    main { min-height: 360px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 28px 0 14px; }
+    .section-heading h2 { margin: 0; font: 500 26px Georgia, serif; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 30px; }
+    .stat { min-height: 112px; padding: 19px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); box-shadow: var(--shadow); }
+    .stat strong { display: block; margin-bottom: 8px; color: var(--green); font: 500 32px Georgia, serif; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .overview-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+    .panel { padding: 22px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); }
+    .panel h3 { margin: 0 0 14px; font: 500 21px Georgia, serif; }
+    .profile-copy { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .milestone-list { display: grid; gap: 13px; }
+    .milestone { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: start; font-size: 13px; line-height: 1.5; }
+    .milestone time { color: var(--rust); font-weight: 750; }
+    .milestone span { color: var(--muted); }
+    .notice { margin-top: 16px; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; background: #f6f0e2; color: #65573e; font-size: 12px; line-height: 1.55; }
+    .source-docs { display: grid; gap: 10px; }
+    .source-docs a { color: var(--green); font-size: 13px; font-weight: 700; }
+    .source-docs p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .timeline { position: relative; margin-left: 8px; padding-left: 26px; border-left: 1px solid var(--line); }
+    .year-group { position: relative; margin: 0 0 30px; }
+    .year-group::before { position: absolute; top: 4px; left: -32px; width: 11px; height: 11px; content: ""; border: 2px solid var(--green); border-radius: 50%; background: var(--paper); }
+    .year-title { margin: 0 0 12px; color: var(--green); font: 500 23px Georgia, serif; }
+    .event-list { display: grid; gap: 9px; }
+    .event { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 14px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+    .event-date { color: var(--rust); font-size: 12px; font-weight: 750; }
+    .event h3 { margin: 0 0 5px; font-size: 14px; font-weight: 700; }
+    .event p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .chrono-panel { margin: 8px 0 30px; padding: 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--card); box-shadow: var(--shadow); }
+    .chrono-intro { margin: 0 0 15px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .chrono-scroll { overflow-x: auto; padding: 0 0 8px; }
+    .chrono-board { --label-width: 180px; --year-width: 44px; --chart-width: 1188px; width: max-content; min-width: calc(var(--label-width) + var(--chart-width)); }
+    .chrono-axis, .chrono-lane { display: grid; grid-template-columns: var(--label-width) var(--chart-width); }
+    .chrono-axis { align-items: end; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .chrono-axis-label { padding: 0 10px 6px 0; color: var(--muted); font-size: 10px; font-weight: 750; text-transform: uppercase; }
+    .chrono-years, .chrono-periods { display: grid; grid-template-columns: repeat(27, var(--year-width)); }
+    .chrono-years span { padding-bottom: 6px; color: var(--muted); font-size: 10px; text-align: center; }
+    .chrono-periods { margin-left: var(--label-width); }
+    .chrono-period { padding: 8px 4px; color: var(--green); background: var(--green-soft); font-size: 10px; font-weight: 750; text-align: center; }
+    .chrono-period:nth-child(2) { color: #795324; background: #f5ecd9; }
+    .chrono-period:nth-child(3) { color: var(--rust); background: var(--rust-soft); }
+    .chrono-lane { min-height: 57px; border-bottom: 1px solid #eeeadf; }
+    .chrono-person { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding-right: 12px; }
+    .chrono-person strong { color: var(--lane-color); font: 600 13px Georgia, serif; }
+    .chrono-person span { color: var(--muted); font-size: 10px; }
+    .chrono-track { position: relative; width: var(--chart-width); height: 56px; background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: var(--year-width) 100%; }
+    .chrono-track::before { position: absolute; top: 50%; right: 0; left: 0; height: 1px; content: ""; background: #c9c4b8; }
+    .chrono-span { position: absolute; top: calc(50% - 3px); height: 6px; border-radius: 6px; background: var(--lane-color); opacity: .38; }
+    .chrono-marker { position: absolute; top: 50%; z-index: 1; width: 13px; height: 13px; padding: 0; transform: translate(-50%, -50%); border: 2px solid white; border-radius: 50%; background: var(--lane-color); box-shadow: 0 0 0 1px var(--lane-color); cursor: pointer; }
+    .chrono-marker:hover, .chrono-marker:focus-visible { z-index: 2; transform: translate(-50%, -50%) scale(1.35); box-shadow: 0 0 0 3px rgb(47 92 74 / 20%); outline: none; }
+    .chrono-detail { display: grid; gap: 5px; min-height: 80px; padding: 13px 15px; margin-top: 13px; border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; background: #f6f0e2; }
+    .chrono-detail-date { color: var(--rust); font-size: 11px; font-weight: 750; }
+    .chrono-detail strong { font-size: 13px; }
+    .chrono-detail p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .chrono-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; color: var(--muted); font-size: 11px; }
+    .chrono-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .chrono-legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--lane-color, var(--rust)); }
+    .chrono-legend .range-key { width: 18px; height: 5px; border-radius: 5px; background: rgb(47 92 74 / 45%); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .chip { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 20px; background: var(--green-soft); color: var(--green); font-size: 10px; font-weight: 700; }
+    .chip.outcome { background: var(--rust-soft); color: var(--rust); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .correspondent-card { padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+    .card-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .correspondent-card h3 { margin: 0 0 5px; font: 500 20px Georgia, serif; }
+    .category-label { color: var(--rust); font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .correspondent-card p { margin: 11px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .details-btn { flex: 0 0 auto; padding: 6px 9px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--green); font-size: 11px; font-weight: 700; }
+    .related { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .related h4 { margin: 0 0 8px; font-size: 11px; }
+    .related p { margin: 0; font-size: 12px; }
+    .works-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 12px 14px; background: #eeeadf; color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    td { padding: 14px; border-top: 1px solid var(--line); vertical-align: top; font-size: 12px; line-height: 1.5; }
+    td:first-child { min-width: 190px; font: 600 15px Georgia, serif; }
+    td:nth-child(2) { min-width: 170px; color: var(--muted); }
+    td:nth-child(3) { min-width: 190px; color: var(--muted); }
+    td:nth-child(4) { min-width: 215px; }
+    .status { display: inline-block; padding: 5px 8px; border-radius: 5px; background: #efede6; color: #5e5b50; font-size: 10px; font-weight: 750; }
+    .status.good { background: var(--green-soft); color: var(--green); }
+    .status.bad { background: var(--rust-soft); color: var(--rust); }
+    .empty { padding: 38px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0 0; margin-top: 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.5; }
+    @media (max-width: 760px) {
+      .shell { padding: 0 17px 38px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; padding: 38px 0 26px; }
+      .hero-note { max-width: 560px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .overview-grid, .cards { grid-template-columns: 1fr; }
+      .event { grid-template-columns: 1fr; gap: 5px; }
+      .brand-art { flex-basis: 272px; height: 168px; border-radius: 82px 16px 82px 16px; }
+      .brand-art-portrait { width: 152px; }
+      .brand-art-name { right: 16px; font-size: 13px; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      .shell { padding-right: 12px; padding-left: 12px; }
+      .brand-name { max-width: 180px; font-size: 13px; }
+      .topbar { gap: 10px; }
+      .brand-name { max-width: 145px; }
+      .brand-art { flex-basis: 172px; height: 124px; border-radius: 62px 12px 62px 12px; }
+      .brand-art-portrait { width: 86px; }
+      .brand-art-name { right: 10px; font-size: 9px; }
+      .nav button { padding: 9px 11px; }
+      .stats { gap: 8px; }
+      .stat { min-height: 96px; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Retour à l’accueil">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-name">Archives musicales · Michel Aatz</span>
+      </a>
+      <div class="brand-art" aria-label="Illustration musicale et portrait de Michel Aatz">
+        <img class="brand-art-score" src="image.png" alt="">
+        <img class="brand-art-portrait" src="aatz-portrait.jpg" alt="Portrait de Michel Aatz">
+        <span class="brand-art-name">MICHEL AATZ</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Repères biographiques et musicaux</div>
+        <h1>Une œuvre en mouvement.</h1>
+        <p>Vingt-cinq ans de lettres, de rencontres, de démarches et de partitions. Parcourez les échanges de Michel Aatz, les personnes et institutions qui les ont marqués, et le devenir documenté des œuvres.</p>
+      </div>
+      <aside class="hero-note">
+        <strong>Un dossier, pas un inventaire définitif</strong>
+        La synthèse repose sur les documents lus à ce jour. Les dates, titres et issues sont conservés avec leurs incertitudes.
+      </aside>
+    </section>
+
+    <div class="controls" aria-label="Recherche et filtres">
+      <label class="search-wrap">
+        <span class="visually-hidden"></span>
+        <input id="search" class="search" type="search" placeholder="Rechercher une œuvre, une personne, un événement…" aria-label="Rechercher dans la vue">
+      </label>
+      <div id="filters"></div>
+    </div>
+
+    <nav class="nav" role="tablist" aria-label="Vues du dossier">
+      <button type="button" role="tab" data-view="overview" aria-selected="true">Vue d’ensemble</button>
+      <button type="button" role="tab" data-view="timeline" aria-selected="false">Chronologie visuelle</button>
+      <button type="button" role="tab" data-view="correspondents" aria-selected="false">Correspondants</button>
+      <button type="button" role="tab" data-view="works" aria-selected="false">Œuvres</button>
+    </nav>
+
+    <main id="content" role="tabpanel" tabindex="-1"></main>
+
+    <footer>
+      <span>Sources : <em>Dossier de correspondance par correspondant et tableau des œuvres</em> et <em>Timeline de la correspondance</em>, version du 20 décembre 2026.</span>
+      <span>Les passages incertains sont signalés dans les documents sources. Les œuvres dont l’issue n’est pas attestée sont indiquées comme non documentées.</span>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+    const correspondents = [
+      { id: "langlais", name: "Jean Langlais", category: "Maîtres et soutiens", period: "1969", summary: "Reconnaît des dons à cultiver, tout en conseillant à Aatz de travailler la disposition de la musique par rapport aux instruments. Surchargé, il ne peut prendre de nouveaux élèves." },
+      { id: "wissmer", name: "Pierre Wissmer", category: "Maîtres et soutiens", period: "1969–1978", summary: "Le correspondant le plus constant et le plus personnel. Il encourage la formation d’Aatz, appuie sa candidature à la Schola Cantorum et partage ses réflexions sur le métier musical." },
+      { id: "werner", name: "Jean-Jacques Werner", category: "Maîtres et soutiens", period: "1970–1984", summary: "Directeur du Conservatoire de Fresnes et chef d’orchestre. Il lit, programme et défend plusieurs pièces d’Aatz, dont Diez et Craie et Silex." },
+      { id: "ballif", name: "Claude Ballif", category: "Maîtres et soutiens", period: "1976–1995", summary: "Compositeur et ami. Il lit les partitions, échange sur l’esthétique et se réjouit de la commande d’État obtenue par Aatz ; les dernières lettres conservées datent de 1995." },
+      { id: "dutilleux", name: "Henri Dutilleux", category: "Maîtres et soutiens", period: "1982–1994", summary: "Parcourt les partitions d’Aatz, s’étonne de l’absence de commande d’État, souhaite une plus grande diffusion des œuvres et s’excuse en 1994 de n’avoir pas répondu aux cassettes." },
+      { id: "xenakis", name: "Iannis Xenakis / CEMAMU", category: "Maîtres et soutiens", period: "1978–1982", summary: "Aatz expose ses recherches en stochastique libre et son souhait de travailler avec le CEMAMU. Xenakis propose un rendez-vous en 1982." },
+      { id: "centre-art", name: "Centre d’Art National Français", category: "Édition publique et radio", period: "1971–1974", summary: "Échanges avec Michel Barthès, Louis Berny et Pierre Lavie au sujet de calques, d’épreuves et de matériel de plusieurs œuvres. Certaines propositions ne sont pas exploitées." },
+      { id: "radio-france", name: "Radio France", category: "Édition publique et radio", period: "1975–1984", summary: "Le Bureau de lecture des partitions musicales refuse certaines œuvres, en accepte une autre et la transmet à Gilbert Amy puis à Henri Reville pour programmation envisagée." },
+      { id: "mefano", name: "Paul Méfano / 2E2M", category: "Commandes, IRCAM et ensembles", period: "1975–1981", summary: "Méfano s’intéresse aux Variations pour piano et cordes n°3. Avec Denise Foucard et l’Ensemble 2E2M, il joue un rôle essentiel dans la commande d’État d’Helenei." },
+      { id: "ircam", name: "IRCAM", category: "Commandes, IRCAM et ensembles", period: "1978–1993", summary: "Le stage de 1979 permet à Aatz d’explorer la synthèse Music V. Les échanges concernent aussi Givres, un projet de recherche et, en 1993, la transmission d’une cassette." },
+      { id: "publishers", name: "Éditeurs privés", category: "Éditeurs privés", period: "1974–1984", summary: "Plusieurs démarches d’édition se soldent par des refus ou des renvois. Six éditeurs refusent Drei Mal Hoch en 1984." },
+      { id: "simc", name: "SIMC / Section française", category: "Institutions et concours", period: "1977–1980", summary: "Des partitions ne sont pas sélectionnées en 1977 ; Craie et Silex est retenue pour le jury des Journées SIMC 1980 en Israël." },
+      { id: "bimc", name: "BIMC", category: "Institutions et concours", period: "1976–1978", summary: "Le dossier mentionne des dépôts et consultations de partitions au Bureau international de la musique chorale." },
+      { id: "okanagan", name: "Concours et festivals", category: "Institutions et concours", period: "1980–1984", summary: "Le dossier mentionne des résultats et envois à Tours, Okanagan, Philip Morris, Gaudeamus, LIVA Linz, CERM Metz et Musique Vivante." },
+      { id: "cueco", name: "H. Cueco", category: "Collaborations visuelles", period: "1982–1984", summary: "Échanges autour d’une partition instrumentale et visuelle inspirée des Hommes rouges. Cueco valide en 1984 les titres de trois œuvres." },
+      { id: "hundertwasser", name: "Friedensreich Hundertwasser", category: "Collaborations visuelles", period: "1983", summary: "Par l’intermédiaire de Joram Harel Management, Aatz obtient le droit d’exploiter des diapositives pour Drei Mal Hoch. Aucun accord SACEM n’est signé par Hundertwasser." },
+      { id: "kaufmann", name: "A. Kaufmann", category: "Chercheurs et théoriciens", period: "1984–1985", summary: "Intéressé par la thèse d’Aatz sur les sous-ensembles flous, il l’invite à son séminaire et autorise la reproduction d’une note sur les relations floues et matrices stochastiques." },
+      { id: "mairlot", name: "F. Mairlot / Association internationale de cybernétique", category: "Chercheurs et théoriciens", period: "1979", summary: "Échanges sur la notion de temps, dont Aatz cherche à mesurer l’incidence sur la structuration de ses partitions." },
+      { id: "ville-avray", name: "Ville d’Avray / Jean-Louis Petit", category: "Institutions et concours", period: "1983–1992", summary: "Jean-Louis Petit propose une commande pour un ensemble de six interprètes et un chef en 1983 ; des vœux sont échangés en 1992." },
+      { id: "pompidou", name: "Claude Pompidou", category: "Autres correspondants", period: "1993", summary: "Sans fonction officielle lui permettant d’intervenir, elle transmet la cassette d’Aatz au directeur de l’IRCAM." },
+      { id: "lejet", name: "Édith Lejet", category: "Autres correspondants", period: "1993", summary: "Un programme de sa classe d’écriture est conservé dans le dossier." },
+      { id: "darasse", name: "Xavier Darasse", category: "Autres correspondants", period: "vers 1980", summary: "Une carte postale de vœux envoyée depuis Toulouse est mentionnée." },
+      { id: "orch-amateurs", name: "Orchestre d’amateurs", category: "Autres correspondants", period: "1971", summary: "Refuse de monter une œuvre jugée ambitieuse et non réalisable dans les conditions proposées." },
+      { id: "menger", name: "Pierre-Michel Menger / ENS", category: "Institutions et concours", period: "1978", summary: "Envoie un questionnaire sur les compositeurs au nom du Conseil de l’Europe et de l’École normale supérieure." }
+    ];
+
+    const works = [
+      { id: "diez", title: "Diez (Dies)", formation: "Dixtuor / orchestre de chambre ad libitum", approaches: "Jean-Jacques Werner (1971), Centre d’Art", outcome: "Créée à Fresnes (1971) ; calques et réduction de poche prévus", status: "Créée", kind: "good", people: ["werner", "centre-art"] },
+      { id: "choral", title: "Choral d’été", formation: "Non précisée", approaches: "Centre d’Art ; Pol Mule pour Nice (ORTF)", outcome: "Envoyée pour Nice ; suite non documentée", status: "Non documentée", kind: "", people: ["centre-art", "werner"] },
+      { id: "dos-junio", title: "Dos de Junio", formation: "Non précisée", approaches: "Contrat avec le Centre d’Art (1971)", outcome: "Édition (calques) ; statut exact à confirmer", status: "À confirmer", kind: "", people: ["centre-art"] },
+      { id: "partitas", title: "Partitas pour basson", formation: "Basson seul", approaches: "Centre d’Art (1972–1974)", outcome: "Éditées ; épreuves en 1974, diffusion aux conservatoires régionaux", status: "Éditées", kind: "good", people: ["centre-art"] },
+      { id: "quatuor-materiel", title: "Quatuor (matériel 1971)", formation: "Quatuor", approaches: "Centre d’Art", outcome: "25 feuilles de poche envoyées ; suite non documentée", status: "Non documentée", kind: "", people: ["centre-art"] },
+      { id: "ensemble-14", title: "Œuvre pour ensemble de 14", formation: "Flûte, 4 trompettes, 4 trombones, 4 violoncelles, timbalier", approaches: "Orchestre d’amateurs ; Centre d’Art (1971)", outcome: "Refusée, jugée non réalisable", status: "Refusée", kind: "bad", people: ["orch-amateurs", "centre-art"] },
+      { id: "symphonie-chants", title: "Symphonie et chants (1970)", formation: "Non précisée", approaches: "Jean-Jacques Werner", outcome: "Lue ; pas de suite documentée", status: "Lue", kind: "", people: ["werner"] },
+      { id: "variations-piano", title: "Variations pour piano", formation: "Piano", approaches: "Centre d’Art (fac-similé)", outcome: "Projet de publication en fac-similé ; suite non documentée", status: "Non documentée", kind: "", people: ["centre-art"] },
+      { id: "variations-3", title: "Variations pour piano et cordes n° 3", formation: "Piano et cordes", approaches: "Paul Méfano (1975)", outcome: "Lue ; demande de discussion, suite non documentée", status: "Lue", kind: "", people: ["mefano"] },
+      { id: "corteges", title: "Cortèges (I, II, III)", formation: "Non précisée", approaches: "Radio France", outcome: "Non retenues (28 janvier 1975)", status: "Refusée", kind: "bad", people: ["radio-france"] },
+      { id: "album-1", title: "Album pour cordes / Album pour cordes et cuivres", formation: "12 cordes (~11 min), puis orchestre à cordes et 10 cuivres", approaches: "Claude Ballif (1976), Radio France", outcome: "Acceptée en 1978, transmise à Gilbert Amy ; programmation envisagée fin 1984, non confirmée", status: "Acceptée", kind: "good", people: ["ballif", "radio-france"] },
+      { id: "douze-pieces", title: "12 Pièces de série", formation: "Piano", approaches: "Claude Ballif (1977)", outcome: "Lues, jugées originales ; suite non documentée", status: "Lue", kind: "", people: ["ballif"] },
+      { id: "album-2", title: "Album 2 pour cuivres, cordes et percussion", formation: "Cuivres, cordes et percussion", approaches: "Radio France", outcome: "Non retenu (4 mai 1979)", status: "Refusée", kind: "bad", people: ["radio-france"] },
+      { id: "craie-silex", title: "Craie et Silex", formation: "2 percussions, piano", approaches: "Conservatoire de Fresnes ; SIMC", outcome: "Créée le 2 février 1979 ; retenue pour le jury SIMC Israël 1980, issue non documentée", status: "Créée · sélectionnée", kind: "good", people: ["werner", "simc"] },
+      { id: "helenei", title: "Helenei", formation: "11 musiciens, 21 min : cordes, 2 trompettes, trombone, piano, percussion, voix et bande", approaches: "Commande d’État ; Ensemble 2E2M", outcome: "Créée le 13 février 1981 au Centre Pompidou ; le 16 février était la date annoncée en 1980", status: "Créée", kind: "good", people: ["mefano"] },
+      { id: "givres", title: "Givres", formation: "Groupe de trois pièces, environ 8 min", approaches: "Pierre Boulez, EIC / IRCAM", outcome: "Remise à Peter Eötvös (janvier 1981) ; suite non documentée", status: "Transmise", kind: "", people: ["ircam"] },
+      { id: "music-v", title: "Projet Music V « M.A. »", formation: "Synthèse FM, IRCAM", approaches: "Stage IRCAM de 1979 ; demande à Boulez (1980)", outcome: "Demande de stage de recherche ; statut non documenté", status: "Projet", kind: "", people: ["ircam"] },
+      { id: "quatuor-machine", title: "Œuvre quatuor + machine 4C", formation: "Quatuor, projection", approaches: "Projet IRCAM à long terme", outcome: "Projet", status: "Projet", kind: "", people: ["ircam"] },
+      { id: "quatuor-radio", title: "Quatuor", formation: "Non précisée", approaches: "Radio France", outcome: "Non retenu (15 octobre 1981)", status: "Refusé", kind: "bad", people: ["radio-france"] },
+      { id: "hommes-rouges", title: "Partition « Hommes rouges »", formation: "Instrumentale et visuelle (Cueco)", approaches: "H. Cueco ; autorisation de dépôt SACEM", outcome: "Autorisation demandée en 1982 ; Cueco favorable en 1984", status: "À confirmer", kind: "", people: ["cueco"] },
+      { id: "emergences", title: "Émergences n° 5", formation: "Orchestre", approaches: "Concours Okanagan", outcome: "Prix orchestral de 500 $ (1983)", status: "Prix", kind: "good", people: ["okanagan"] },
+      { id: "rivages", title: "Rivages", formation: "Non précisée", approaches: "Okanagan ; LIVA Linz", outcome: "Mention honorable (1983) ; partition retournée par Linz (juillet 1984)", status: "Mention honorable", kind: "good", people: ["okanagan"] },
+      { id: "quatuor-5", title: "5e quatuor", formation: "Quatuor à cordes", approaches: "Gaudeamus", outcome: "Transmis à un quatuor néerlandais (juin 1983)", status: "Transmise", kind: "", people: ["okanagan"] },
+      { id: "drei-mal-hoch", title: "Drei Mal Hoch (Dreimal Hoch)", formation: "Cordes, percussions, 12 voix mixtes, 4 flûtes, 4 trombones ; projections triple écran", approaches: "Commande d’État (Radio France) ; Hundertwasser", outcome: "Commande obtenue ; création prévue en 1985–1986. Six éditeurs refusent en 1984 ; création non confirmée", status: "Commande · création non confirmée", kind: "good", people: ["radio-france", "hundertwasser", "publishers"] },
+      { id: "trompette-piano", title: "Pièce pour collection pédagogique", formation: "Trompette et piano", approaches: "Billaudot (Daniel-Lesur, Jean-Jacques Werner)", outcome: "Sollicitée en février 1984 ; suite non documentée", status: "Non documentée", kind: "", people: ["werner"] },
+      { id: "atelier-musique", title: "Pièce pour l’Atelier musique", formation: "Flûte, clarinette, violon, violoncelle, piano, chef", approaches: "Ville d’Avray (Jean-Louis Petit)", outcome: "Proposition de commande (décembre 1983) ; suite non documentée", status: "Non documentée", kind: "", people: ["ville-avray"] },
+      { id: "omega", title: "Omega", formation: "Voix, clarinette, violoncelle, piano, 12 min", approaches: "Commande d’État et Ensemble Aleph", outcome: "Commande confirmée le 25 septembre 1984 ; créée en 1985 à Beaune", status: "Créée", kind: "good", people: ["ircam"] },
+      { id: "noch-leichter", title: "Noch leichter !…", formation: "Trompette et piano", approaches: "Billaudot — collection Panorama", outcome: "Éditée ; contrat signé le 22 avril 1985", status: "Éditée", kind: "good", people: ["publishers", "werner"] },
+      { id: "brisants", title: "Brisants", formation: "Flûte, clarinette, violon, violoncelle, piano", approaches: "Atelier musique de Ville d’Avray", outcome: "Pièce reçue le 17 janvier 1986 ; jeu non documenté", status: "Reçue", kind: "", people: ["ville-avray"] },
+      { id: "konzert", title: "Konzert", formation: "Piano, violon, orchestre, 8 min 15", approaches: "Jeune Philharmonie de Saint-Étienne", outcome: "Créé le 1er février 1987 ; direction Jean-Jacques Werner", status: "Créée", kind: "good", people: ["werner"] },
+      { id: "messe-vivants", title: "Messe pour les vivants", formation: "Grand orgue, chœur, orchestre, percussions, film, diapositives", approaches: "Radio France — comité de lecture", outcome: "Refusée par le comité de lecture le 19 juin 1987", status: "Refusée", kind: "bad", people: ["radio-france", "ballif"] },
+      { id: "ciaccona", title: "Ciaccona", formation: "Violon", approaches: "Claude Ballif", outcome: "Écoutée par Ballif le 27 mars 1989", status: "Écoutée", kind: "", people: ["ballif"] },
+      { id: "vier-sohne", title: "Vier Söhne / Sources", formation: "Synthétiseurs pilotés par PC/XT IBM", approaches: "Ministère — GES de Vierzon", outcome: "Commande d’État de 17 000 F en juillet 1989 ; création annoncée en 1990", status: "Commande", kind: "good", people: ["okanagan"] },
+      { id: "salome", title: "Salomé / Todestanz", formation: "Flûte et bande", approaches: "Frédéric Werner à Fresnes", outcome: "Créée le 12 mars 1991", status: "Créée", kind: "good", people: ["werner"] },
+      { id: "granville", title: "Granville", formation: "Bande, 15 min 40", approaches: "France Culture / France Musique", outcome: "Diffusée en 1992 ; divergence du catalogue à signaler", status: "Diffusée", kind: "good", people: ["radio-france"] }
+    ];
+
+    const events = [
+      { date: "1969-01-30", precision: "day", title: "Jean Langlais encourage Aatz à cultiver ses dons", text: "Il juge le style très avancé et intéressant, mais conseille de travailler la disposition de la musique par rapport aux instruments. Il recommande la Schola Cantorum.", people: ["langlais"] },
+      { date: "1969-02-04", precision: "day", title: "Pierre Wissmer reconnaît un musicien et un compositeur", text: "Il estime que l’âge et l’autodidaxie ne sont pas un handicap et propose le cours de la Schola Cantorum ou des leçons particulières.", people: ["wissmer"] },
+      { date: "1970-09-01", precision: "month", title: "Wissmer et Aatz organisent un rendez-vous", text: "Ils envisagent les 26–27 septembre puis les 5, 6 ou 10 décembre ; plusieurs dates sont repoussées en raison d’un enregistrement télévisé.", people: ["wissmer"] },
+      { date: "1970-06-19", precision: "day", title: "Jean-Jacques Werner lit une symphonie et des chants", text: "La suite de cette lecture n’est pas documentée.", people: ["werner"], works: ["symphonie-chants"] },
+      { date: "1971-06-02", precision: "day", title: "Werner manifeste son enthousiasme pour Diez", text: "Les échanges de l’été portent sur Diez, sa répétition à Fresnes et la possibilité de présenter Choral d’été à Nice.", people: ["werner"], works: ["diez", "choral"] },
+      { date: "1971-02-27", precision: "day", title: "Wissmer appuie la candidature d’Aatz", text: "Il écrit à Michel Philippot, à la Schola Cantorum.", people: ["wissmer"] },
+      { date: "1971-08-27", precision: "day", title: "Werner envisage Choral d’été à Nice", text: "La pièce est envisagée pour Nice avec l’ORTF, tandis que Diez est préparée pour Fresnes.", people: ["werner"], works: ["choral", "diez"] },
+      { date: "1971-09-17", precision: "month", title: "Diez est programmé à Fresnes", text: "Jean-Jacques Werner programme l’œuvre ; une première répétition est prévue vers le 17 septembre.", people: ["werner"], works: ["diez"] },
+      { date: "1971-09-09", precision: "day", title: "Le Centre d’Art reçoit partitions et calques", text: "Réception des calques de couverture de Diez et Choral d’été, du matériel du quatuor et de la partition corrigée de Diez. Vingt-cinq feuilles de poche sont envoyées ; Choral d’été est soumis à Pol Mule pour Nice.", people: ["centre-art"], works: ["diez", "choral", "quatuor-materiel"] },
+      { date: "1971-01-01", precision: "year", title: "Un orchestre d’amateurs refuse une œuvre de grand effectif", text: "L’ensemble juge l’œuvre ambitieuse non réalisable dans les conditions proposées.", people: ["orch-amateurs"], works: ["ensemble-14"] },
+      { date: "1972-03-18", precision: "day", title: "Wissmer réfléchit au métier musical et au succès", text: "Une longue lettre aborde les conditions du métier et la notion de réussite.", people: ["wissmer"] },
+      { date: "1972-11-25", precision: "day", title: "Wissmer félicite Aatz pour une œuvre de beau lyrisme", text: "Dans une lettre, il adresse ses félicitations à Aatz et salue le lyrisme de l’œuvre.", people: ["wissmer"] },
+      { date: "1974-01-01", precision: "year", title: "Échanges de vœux avec Wissmer et Werner", text: "Les correspondants partagent des nouvelles et des réflexions sur la musique.", people: ["wissmer", "werner"] },
+      { date: "1975-02-13", precision: "day", title: "Wissmer écrit sur la suppression de sa Ve Symphonie", text: "Depuis Genève, il évoque la suppression de son œuvre à la radio.", people: ["wissmer"] },
+      { date: "1976-01-13", precision: "day", title: "Concert d’élèves à Fresnes sous la direction de Werner", text: "Un programme de concert du Conservatoire de Fresnes est conservé dans le dossier.", people: ["werner"] },
+      { date: "1976-01-01", precision: "year", title: "Échanges de vœux avec Wissmer et Werner", text: "Des cartes et lettres de vœux témoignent du maintien des échanges.", people: ["wissmer", "werner"] },
+      { date: "1977-01-01", precision: "year", title: "Nouveaux échanges de vœux avec Wissmer et Werner", text: "Les correspondants partagent des nouvelles et des réflexions sur la musique.", people: ["wissmer", "werner"] },
+      { date: "1978-01-30", precision: "day", title: "Wissmer encourage Aatz à poursuivre sa vérité", text: "Depuis le Conservatoire du Mans, il l’encourage à poursuivre « sa vérité ».", people: ["wissmer"] },
+      { date: "1978-04-25", precision: "day", title: "Wissmer retrouve des partitions d’Aatz", text: "Il ne se sent pas en position de les faire jouer, mais leur souhaite une vie réelle.", people: ["wissmer"] },
+      { date: "1972-10-05", precision: "day", title: "Envoi de partitions au Centre d’Art", text: "Aatz envoie les Partitas pour basson, Dos de Junio et les calques de Diez.", people: ["centre-art"], works: ["partitas", "dos-junio", "diez"] },
+      { date: "1974-01-21", precision: "day", title: "Échanges sur les épreuves des Partitas", text: "Le Centre d’Art signale son déménagement ; les échanges portent sur le retour des calques de Diez, les épreuves des Deux Partitas pour basson seul et un projet de réduction de poche.", people: ["centre-art"], works: ["partitas", "diez"] },
+      { date: "1974-06-06", precision: "day", title: "Amphion retourne un manuscrit", text: "La tentative d’édition se solde par un refus.", people: ["publishers"] },
+      { date: "1976-12-14", precision: "day", title: "Dépôt et consultation de partitions au BIMC", text: "Le dossier mentionne un dépôt et une consultation au Bureau international de la musique chorale.", people: ["bimc"] },
+      { date: "1975-01-28", precision: "day", title: "Radio France ne retient pas Cortèges", text: "Le Bureau de lecture des partitions musicales informe Aatz du refus.", people: ["radio-france"], works: ["corteges"] },
+      { date: "1975-08-24", precision: "day", title: "Méfano souhaite discuter des Variations n° 3", text: "Il a lu les Variations pour piano et cordes n° 3 et s’intéresse à la série généralisée à partir de calculs aléatoires par ordinateur.", people: ["mefano"], works: ["variations-3"] },
+      { date: "1976-06-28", precision: "day", title: "Ballif recommande l’Album pour cordes", text: "Il présente Aatz comme un musicien vrai, probe et original.", people: ["ballif"], works: ["album-1"] },
+      { date: "1977-05-20", precision: "day", title: "Ballif commente les 12 pièces de série", text: "Il juge l’idée originale, mais le traitement peu instrumental, et évoque la recherche d’équilibre entre objectivisme et subjectivisme.", people: ["ballif"], works: ["douze-pieces"] },
+      { date: "1977-10-03", precision: "day", title: "Des partitions ne sont pas sélectionnées pour la SIMC", text: "Elles ne seront pas retenues pour les Journées mondiales 1978 de Stockholm et Helsinki.", people: ["simc"] },
+      { date: "1978-02-23", precision: "day", title: "Ballif propose un échange autour des partitions", text: "Il répond aux questions d’Aatz, lui propose de feuilleter une de ses partitions et offre un cours un samedi.", people: ["ballif"] },
+      { date: "1979-04-01", precision: "month", title: "Ballif envoie une carte depuis Montréal", text: "Une carte postale d’avril 1979 est conservée dans la correspondance.", people: ["ballif"] },
+      { date: "1978-04-28", precision: "day", title: "Questionnaire sur les compositeurs", text: "Pierre-Michel Menger (Conseil de l’Europe / ENS) adresse un questionnaire à Aatz.", people: ["menger"] },
+      { date: "1978-06-30", precision: "day", title: "Radio France accepte l’Album pour cordes et cuivres", text: "La partition est transmise à Gilbert Amy (NOP).", people: ["radio-france"], works: ["album-1"] },
+      { date: "1978-09-27", precision: "day", title: "Aatz écrit probablement à Xenakis", text: "Il présente la stochastique libre, ses premiers essais en APL sur IBM 1130 et son souhait de travailler avec le CEMAMU.", people: ["xenakis"] },
+      { date: "1978-09-28", precision: "day", title: "Dépôt et consultation de partitions au BIMC", text: "Le dossier mentionne un dépôt et une consultation au Bureau international de la musique chorale.", people: ["bimc"] },
+      { date: "1978-10-27", precision: "day", title: "Aatz se renseigne sur les sessions de l’IRCAM", text: "Michel Decoust lui répond le 9 novembre au sujet des sessions de 1979 et d’une bourse possible.", people: ["ircam"] },
+      { date: "1978-11-28", precision: "day", title: "IBM refuse d’agréer le stage IRCAM comme formation", text: "L’entreprise permet néanmoins un congé de formation sans solde.", people: ["ircam"] },
+      { date: "1979-01-01", precision: "year", title: "Aatz échange sur la notion de temps", text: "Avec F. Mairlot et l’Association internationale de cybernétique, il cherche à mesurer l’incidence du temps sur la structure des partitions.", people: ["mairlot"] },
+      { date: "1979-02-01", precision: "month", title: "Aatz prépare sa candidature et son stage à l’IRCAM", text: "Notes internes à IBM, lettre de candidature et demande de bourse de recherche accompagnent les démarches.", people: ["ircam"] },
+      { date: "1979-02-02", precision: "day", title: "Création de Craie et Silex à Fresnes", text: "La pièce est créée au concert d’élèves du Conservatoire de Fresnes.", people: ["werner"], works: ["craie-silex"] },
+      { date: "1979-05-17", precision: "day", title: "Aatz propose Helenei pour une commande d’État", text: "Il présente à Paul Méfano et Denise Foucard une œuvre de 15 minutes pour onze musiciens.", people: ["mefano"], works: ["helenei"] },
+      { date: "1979-05-04", precision: "day", title: "Radio France ne retient pas Album 2", text: "La partition pour cuivres, cordes et percussion est refusée.", people: ["radio-france"], works: ["album-2"] },
+      { date: "1979-08-13", precision: "day", title: "La bourse de recherche du ministère est refusée", text: "La demande de financement d’Aatz n’aboutit pas.", people: ["ircam"] },
+      { date: "1979-09-11", precision: "day", title: "Craie et Silex est retenue pour le jury SIMC 1980", text: "La pièce est retenue pour les Journées en Israël. La candidature au projet « 3 composers » n’est pas retenue.", people: ["simc"], works: ["craie-silex"] },
+      { date: "1979-11-05", precision: "range", endDate: "1979-12-15", title: "Stage de composition à l’IRCAM", text: "Aatz rédige des notes critiques sur l’organisation du stage, développe quatre stratégies et réalise un projet Music V avec listing.", people: ["ircam"], works: ["music-v"] },
+      { date: "1979-11-21", precision: "day", title: "Ballif se réjouit de la commande d’État", text: "Il félicite Aatz pour la commande obtenue grâce à Méfano et son indépendance.", people: ["ballif"], works: ["helenei"] },
+      { date: "1979-12-17", precision: "day", title: "Aatz envoie l’œuvre de la commande", text: "Helenei est dédiée à la Beauté, à la Vie, à l’idée de Mort et d’Euphorie ; la bande magnétique accompagne l’envoi.", people: ["mefano"], works: ["helenei"] },
+      { date: "1980-02-22", precision: "day", title: "La commande d’Helenei est retenue", text: "L’Ensemble 2E2M annonce que la proposition au ministère est acceptée.", people: ["mefano"], works: ["helenei"] },
+      { date: "1980-02-26", precision: "day", title: "Aatz sollicite un stage de recherche à l’IRCAM", text: "Il demande deux ou trois mois pour poursuivre ses recherches en synthèse Music V. David Wessel juge le projet intéressant le 4 mars.", people: ["ircam"], works: ["music-v"] },
+      { date: "1980-05-23", precision: "day", title: "Helenei est programmée au Centre Pompidou", text: "La création est annoncée pour le 16 février 1981.", people: ["mefano"], works: ["helenei"] },
+      { date: "1980-06-12", precision: "day", title: "Palmarès du concours de composition de Tours", text: "Le palmarès est conservé dans le dossier des courriers.", people: ["okanagan"] },
+      { date: "1981-01-23", precision: "day", title: "Givres est remis à Peter Eötvös", text: "Nancy Hartmann confirme que la partition a été transmise.", people: ["ircam"], works: ["givres"] },
+      { date: "1981-02-16", precision: "day", title: "Création d’Helenei au Centre Pompidou", text: "La création a lieu avec Jean-Claude Pennetier et Irène Jarsky ; le 16 février était la date annoncée en 1980.", people: ["mefano"], works: ["helenei"] },
+      { date: "1981-10-15", precision: "day", title: "Radio France refuse le Quatuor", text: "La partition n’est pas retenue par le Bureau de lecture.", people: ["radio-france"], works: ["quatuor-radio"] },
+      { date: "1982-03-04", precision: "day", title: "Aatz échange avec Xenakis", text: "Un courrier ouvre une nouvelle série d’échanges au sujet du CEMAMU et d’un rendez-vous.", people: ["xenakis"] },
+      { date: "1982-05-13", precision: "day", title: "Xenakis propose un rendez-vous", text: "Il s’excuse du retard, indique avoir perdu le numéro d’Aatz et propose une rencontre.", people: ["xenakis"] },
+      { date: "1982-08-23", precision: "day", title: "Dutilleux donne une première impression des partitions", text: "Il n’a pu que les parcourir, mais son impression est flatteuse ; il s’étonne qu’aucune commande d’État n’ait été attribuée.", people: ["dutilleux"] },
+      { date: "1982-11-22", precision: "day", title: "Nouvel échange avec Xenakis", text: "Une lettre datée du 22 novembre 1982 est conservée dans le dossier.", people: ["xenakis"] },
+      { date: "1982-12-20", precision: "day", title: "Aatz consulte Dutilleux sur la formation d’une œuvre", text: "Il lui demande conseil au sujet d’un changement de formation pour l’œuvre commandée.", people: ["dutilleux"] },
+      { date: "1984-02-01", precision: "day", title: "Aatz écrit à Xenakis au sujet de sa thèse", text: "Il le consulte sur son projet de thèse consacré aux sous-ensembles flous.", people: ["xenakis"] },
+      { date: "1984-11-07", precision: "day", title: "Xenakis répond sur l’équivalence d’admission", text: "L’équivalence n’est accordée qu’en première année de troisième cycle ; Aatz abandonne son projet de thèse.", people: ["xenakis"] },
+      { date: "1982-12-01", precision: "month", title: "Aatz écrit à Cueco sur une partition visuelle", text: "Il propose une œuvre instrumentale et visuelle autour d’un Homme rouge et demande l’autorisation d’un dépôt SACEM.", people: ["cueco"], works: ["hommes-rouges"] },
+      { date: "1983-06-01", precision: "month", title: "Résultats et transmissions à des concours", text: "Émergences n° 5 obtient un prix à Okanagan, Rivages une mention honorable ; le 5e quatuor est transmis à Max Werner pour Gaudeamus.", people: ["okanagan"], works: ["emergences", "rivages", "quatuor-5"] },
+      { date: "1983-12-19", precision: "day", title: "Jean-Louis Petit propose une commande", text: "La proposition de Ville d’Avray concerne flûte, clarinette, violon, violoncelle, piano et chef.", people: ["ville-avray"], works: ["atelier-musique"] },
+      { date: "1984-02-01", precision: "month", title: "Werner et Daniel-Lesur sollicitent une pièce pédagogique", text: "Ils proposent à Aatz une pièce pour trompette et piano destinée à une collection chez Billaudot.", people: ["werner"], works: ["trompette-piano"] },
+      { date: "1984-03-26", precision: "day", title: "Radio France relance la programmation de l’Album", text: "L’œuvre reste acceptée mais en retard de programmation ; Henri Reville (NOP) souhaite la programmer fin 1984.", people: ["radio-france"], works: ["album-1"] },
+      { date: "1984-05-24", precision: "day", title: "Aatz obtient des diapositives pour Drei Mal Hoch", text: "Joram Harel Management transmet le droit d’exploiter personnellement des diapositives de Hundertwasser ; aucun accord SACEM n’est signé par l’artiste.", people: ["hundertwasser"], works: ["drei-mal-hoch"] },
+      { date: "1984-06-06", precision: "day", title: "Cueco valide trois titres", text: "Il valide Le Motard, Les Herbes et Jeunes filles sur un pré. Le plan de projections reste à vérifier.", people: ["cueco"], works: ["hommes-rouges"] },
+      { date: "1984-10-01", precision: "month", title: "Six éditeurs refusent Drei Mal Hoch", text: "Salabert, Leduc, Lemoine, Éditions Musicales Transatlantiques, Boosey & Hawkes et Eschig déclinent l’édition pour des raisons de calendrier, de programme ou de production.", people: ["publishers"], works: ["drei-mal-hoch"] },
+      { date: "1985-03-23", precision: "day", title: "Kaufmann autorise la reproduction de sa note", text: "La note de travail n° 126 porte sur les relations floues et les matrices stochastiques.", people: ["kaufmann"] },
+      { date: "1985-12-25", precision: "year", title: "Dutilleux souhaite une plus grande diffusion", text: "Ses vœux à Aatz espèrent une plus grande diffusion de ses œuvres.", people: ["dutilleux"] },
+      { date: "1987-02-01", precision: "day", title: "Création de Konzert à Saint-Étienne", text: "La Jeune Philharmonie, dirigée par Jean-Jacques Werner, crée le concerto pour piano et orchestre.", people: ["werner"], works: ["konzert"] },
+      { date: "1987-06-19", precision: "day", title: "Radio France refuse Messe pour les vivants et Saisons", text: "Le comité de lecture émet un avis défavorable sur les deux œuvres.", people: ["radio-france"], works: ["messe-vivants"] },
+      { date: "1987-08-28", precision: "day", title: "Ballif réagit au refus du CDMC", text: "Il répond à Aatz après le refus du CDMC et la lettre d’un correspondant non identifié.", people: ["ballif"] },
+      { date: "1989-03-27", precision: "day", title: "Ballif écoute trois œuvres d’Aatz", text: "Claude Ballif écoute notamment le Requiem et la Ciaccona.", people: ["ballif"], works: ["ciaccona"] },
+      { date: "1989-07-19", precision: "day", title: "Commande d’État pour Vier Söhne", text: "Le ministère attribue une commande de 17 000 F pour une œuvre sur synthétiseurs pilotés par ordinateur.", people: ["okanagan"], works: ["vier-sohne"] },
+      { date: "1990-10-31", precision: "day", title: "Ballif loue Don Juan", text: "Claude Ballif fait part de son appréciation de Don Juan et du métier des œuvres examinées.", people: ["ballif"] },
+      { date: "1991-03-12", precision: "day", title: "Création de Salomé à Fresnes", text: "Frédéric Werner interprète l’œuvre pour flûte et bande.", people: ["werner"], works: ["salome"] },
+      { date: "1992-01-21", precision: "day", title: "Vœux échangés avec Ville d’Avray", text: "Le dossier conserve un courrier de vœux de Jean-Louis Petit.", people: ["ville-avray"] },
+      { date: "1992-01-21", precision: "day", title: "Jean-Louis Petit annonce écouter Granville", text: "L’échange confirme l’intérêt porté à l’œuvre de bande.", people: ["ville-avray"], works: ["granville"] },
+      { date: "1993-03-12", precision: "day", title: "Claude Pompidou transmet une cassette à l’IRCAM", text: "Elle précise ne pas avoir de fonction officielle pour aider Aatz, mais fait suivre sa cassette au directeur de l’IRCAM.", people: ["pompidou", "ircam"] },
+      { date: "1993-06-02", precision: "day", title: "Programme de la classe d’écriture d’Édith Lejet", text: "Un programme de classe est conservé dans les documents.", people: ["lejet"] },
+      { date: "1993-06-23", precision: "day", title: "Ballif explique son silence", text: "Il évoque un déménagement, le mariage de sa fille, deux deuils et ses huit heures hebdomadaires à Sevran.", people: ["ballif"] },
+      { date: "1994-01-11", precision: "day", title: "Dutilleux s’excuse de n’avoir pas répondu aux cassettes", text: "Il présente ses excuses à Aatz pour ne pas avoir répondu aux cassettes envoyées.", people: ["dutilleux"] },
+      { date: "1994-05-27", precision: "day", title: "Ballif écrit à Aatz", text: "Une lettre de Claude Ballif datée du 27 mai 1994 est conservée dans le dossier.", people: ["ballif"] },
+      { date: "1993-12-03", precision: "day", title: "Derniers échanges conservés avec Édith Lejet", text: "Le dossier conserve plusieurs échanges avec Lejet au cours de l’année 1993.", people: ["lejet"] },
+      { date: "1994-01-03", precision: "day", title: "Aatz écrit à Claude Samuel", text: "La lettre concerne Radio France et la diffusion de l’œuvre.", people: ["radio-france"] },
+      { date: "1994-09-28", precision: "day", title: "Échanges avec l’UNCM", text: "Le dossier conserve un dernier repère institutionnel de 1994.", people: [] },
+      { date: "1995-01-15", precision: "day", title: "Dernière lettre conservée de Claude Ballif", text: "Il conclut la correspondance conservée du dossier avec une lettre datée du 15 janvier 1995.", people: ["ballif"] }
+    ];
+
+    const primaryTimelineIds = ["langlais", "wissmer", "werner", "ballif", "dutilleux", "xenakis"];
+    const timelineEras = [
+      { label: "1969–1977 · premiers soutiens", start: 1969, end: 1977 },
+      { label: "1978–1982 · recherche et commandes", start: 1978, end: 1982 },
+      { label: "1983–1995 · diffusion et créations", start: 1983, end: 1995 }
+    ];
+    const timelineColors = ["#9a603d", "#52755a", "#376b73", "#8a594f", "#69678a", "#9a7a32"];
+    const state = { view: "overview", query: "", category: "all", person: "all", status: "all", expanded: null };
+    const content = document.getElementById("content");
+    const filters = document.getElementById("filters");
+    const search = document.getElementById("search");
+    const personName = id => correspondents.find(person => person.id === id)?.name || id;
+    const workTitle = id => works.find(work => work.id === id)?.title || id;
+    const make = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+    const matches = text => !state.query || text.toLocaleLowerCase("fr").includes(state.query.toLocaleLowerCase("fr"));
+    const dateLabel = event => {
+      const [year, month, day] = event.date.split("-");
+      if (event.precision === "day") return `${day}/${month}/${year}`;
+      if (event.precision === "month") return `${month}/${year}`;
+      if (event.precision === "range") return `${day}/${month}/${year} – ${event.endDate.split("-")[2]}/${event.endDate.split("-")[1]}/${event.endDate.split("-")[0]}`;
+      return year;
+    };
+    const eventSearchText = event => {
+      const personText = (event.people || []).map(personName).join(" ");
+      const workText = (event.works || []).map(workTitle).join(" ");
+      return `${event.title} ${event.text} ${personText} ${workText}`;
+    };
+    const matchingEvents = () => events.filter(event =>
+      matches(eventSearchText(event)) &&
+      (state.person === "all" || (event.people || []).includes(state.person))
+    ).sort((a, b) => a.date.localeCompare(b.date));
+    const setFilter = (label, options, value, onChange) => {
+      const select = make("select");
+      select.setAttribute("aria-label", label);
+      options.forEach(option => {
+        const node = make("option", "", option.label);
+        node.value = option.value;
+        if (option.value === value) node.selected = true;
+        select.append(node);
+      });
+      select.addEventListener("change", () => { onChange(select.value); render(); });
+      filters.append(select);
+    };
+    const heading = (title, subtitle) => {
+      const wrap = make("div", "section-heading");
+      wrap.append(make("h2", "", title));
+      if (subtitle) wrap.append(make("p", "", subtitle));
+      return wrap;
+    };
+    const chipList = (items, type) => {
+      const wrap = make("div", "chips");
+      items.forEach(item => wrap.append(make("span", `chip${type || ""}`, item)));
+      return wrap;
+    };
+
+    function renderFilters() {
+      filters.replaceChildren();
+      if (state.view === "timeline") {
+        setFilter("Filtrer les repères détaillés par correspondant", [{ value: "all", label: "Tous les correspondants" }, ...correspondents.map(person => ({ value: person.id, label: person.name }))], state.person, value => state.person = value);
+      } else if (state.view === "correspondents") {
+        const categories = [...new Set(correspondents.map(person => person.category))].sort((a, b) => a.localeCompare(b, "fr"));
+        setFilter("Filtrer par catégorie", [{ value: "all", label: "Toutes les catégories" }, ...categories.map(category => ({ value: category, label: category }))], state.category, value => state.category = value);
+      } else if (state.view === "works") {
+        const statuses = [...new Set(works.map(work => work.status))].sort((a, b) => a.localeCompare(b, "fr"));
+        setFilter("Filtrer par sort de l’œuvre", [{ value: "all", label: "Tous les sorts" }, ...statuses.map(status => ({ value: status, label: status }))], state.status, value => state.status = value);
+      }
+    }
+
+    function renderOverview() {
+      content.append(heading("Vue d’ensemble", "Les repères essentiels du dossier"));
+      const stats = make("div", "stats");
+      [[events.length, "repères chronologiques"], [correspondents.length, "correspondants et organismes"], [works.length, "œuvres et projets"], ["1969–1995", "période documentée"]].forEach(([value, label]) => {
+        const card = make("div", "stat");
+        card.append(make("strong", "", String(value)), make("span", "", label));
+        stats.append(card);
+      });
+      content.append(stats);
+      const grid = make("div", "overview-grid");
+      const portrait = make("section", "panel");
+      portrait.append(make("h3", "", "Un compositeur autodidacte"));
+      portrait.append(make("p", "profile-copy", "Ingénieur chez IBM et syndicaliste, Michel Aatz construit une œuvre nourrie par la stochastique, les permutations aléatoires équiprobables et, à partir de 1979, la synthèse sonore Music V. Pendant vingt-cinq ans, il cherche à faire jouer, éditer et commander ses œuvres : quelques succès ponctuels côtoient de nombreux refus."));
+      portrait.append(make("div", "notice", "Synthèse mise à jour après lecture de tous les lots disponibles. Plusieurs manuscrits restent difficiles à lire ; les passages incertains et les issues non attestées sont signalés."));
+      const panel = make("section", "panel");
+      panel.append(make("h3", "", "Quelques jalons"));
+      const list = make("div", "milestone-list");
+      [
+        ["1969", "Premiers encouragements de Jean Langlais et Pierre Wissmer."],
+        ["1971", "Diez est créée à Fresnes ; échanges avec le Centre d’Art."],
+        ["1979", "Stage IRCAM et naissance du projet Music V ; Craie et Silex est créée."],
+        ["1980", "La commande d’État d’Helenei est retenue pour l’Ensemble 2E2M."],
+        ["1983", "Prix Okanagan et mention honorable pour des œuvres d’Aatz."],
+        ["1987", "Création de Konzert à Saint-Étienne."],
+        ["1991", "Création de Salomé à Fresnes."],
+        ["1995", "Dernières lettres conservées de Claude Ballif."]
+      ].forEach(([year, text]) => {
+        const item = make("div", "milestone");
+        item.append(make("time", "", year), make("span", "", text));
+        list.append(item);
+      });
+      panel.append(list);
+      grid.append(portrait, panel);
+      content.append(grid);
+      const sources = make("section", "panel");
+      sources.append(make("h3", "", "Documents sources"));
+      const sourceList = make("div", "source-docs");
+      sourceList.append(make("p", "", "Cette synthèse s’appuie sur des documents d’archives qui ne sont pas diffusés sur ce site."));
+      sources.append(sourceList);
+      content.append(sources);
+    }
+
+    function renderTimeline() {
+      const result = matchingEvents();
+      const plotEvents = events.filter(event =>
+        (event.people || []).some(id => primaryTimelineIds.includes(id)) &&
+        matches(eventSearchText(event))
+      ).sort((a, b) => a.date.localeCompare(b.date));
+      content.append(heading("Chronologie visuelle", `${plotEvents.length} repère${plotEvents.length === 1 ? "" : "s"} · six correspondants majeurs · 1969–1995`));
+      const panel = make("section", "chrono-panel");
+      panel.append(make("p", "chrono-intro", "Chaque point représente une lettre ou un jalon documenté. Sélectionnez un point pour afficher son contenu ; les bandes colorées marquent les grandes périodes. La recherche réduit la frise et la liste, tandis que le filtre de correspondant agit sur la liste détaillée."));
+      const scroll = make("div", "chrono-scroll");
+      scroll.setAttribute("aria-label", "Frise chronologique à faire défiler horizontalement");
+      const board = make("div", "chrono-board");
+      const axis = make("div", "chrono-axis");
+      axis.append(make("span", "chrono-axis-label", "Correspondant"));
+      const years = make("div", "chrono-years");
+      for (let year = 1969; year <= 1995; year += 1) {
+        const label = make("span", "", year === 1969 ? "1969" : String(year).slice(-2));
+        label.title = String(year);
+        years.append(label);
+      }
+      axis.append(years);
+      board.append(axis);
+      const periods = make("div", "chrono-periods");
+      timelineEras.forEach(era => {
+        const period = make("span", "chrono-period", era.label);
+        period.style.gridColumn = `${era.start - 1969 + 1} / ${era.end - 1969 + 2}`;
+        periods.append(period);
+      });
+      board.append(periods);
+      const detail = make("div", "chrono-detail");
+      detail.setAttribute("aria-live", "polite");
+      detail.append(make("p", "", "Sélectionnez un point de la frise pour lire le courrier ou l’événement associé."));
+      primaryTimelineIds.forEach((id, index) => {
+        const person = correspondents.find(item => item.id === id);
+        const personEvents = plotEvents.filter(event => (event.people || []).includes(id));
+        const lane = make("div", "chrono-lane");
+        const personLabel = make("div", "chrono-person");
+        personLabel.style.setProperty("--lane-color", timelineColors[index]);
+        personLabel.append(make("strong", "", person.name));
+        personLabel.append(make("span", "", `${person.period} · ${personEvents.length} repère${personEvents.length === 1 ? "" : "s"}`));
+        lane.append(personLabel);
+        const track = make("div", "chrono-track");
+        track.style.setProperty("--lane-color", timelineColors[index]);
+        personEvents.forEach(event => {
+          const pointDate = event.precision === "range"
+            ? new Date((Date.parse(`${event.date}T00:00:00Z`) + Date.parse(`${event.endDate}T00:00:00Z`)) / 2).toISOString().slice(0, 10)
+            : event.date;
+          const position = date => {
+            const start = Date.UTC(1969, 0, 1);
+            const end = Date.UTC(1996, 0, 1);
+            const value = (Date.parse(`${date}T00:00:00Z`) - start) / (end - start);
+            return Math.min(100, Math.max(0, value * 100));
+          };
+          if (event.precision === "range") {
+            const range = make("span", "chrono-span");
+            range.style.left = `${position(event.date)}%`;
+            range.style.width = `${position(event.endDate) - position(event.date)}%`;
+            track.append(range);
+          }
+          const marker = make("button", "chrono-marker");
+          marker.type = "button";
+          marker.style.left = `${position(pointDate)}%`;
+          const eventDate = dateLabel(event);
+          const names = (event.people || []).map(personName).join(", ");
+          marker.title = `${eventDate} · ${event.title}`;
+          marker.setAttribute("aria-label", `${names} · ${eventDate} · ${event.title}. ${event.text}`);
+          marker.addEventListener("click", () => {
+            const date = make("time", "chrono-detail-date", eventDate);
+            date.dateTime = event.date;
+            detail.replaceChildren(date, make("strong", "", event.title), make("p", "", event.text));
+            const tags = chipList(names.split(", ").filter(Boolean), "");
+            if ((event.works || []).length) {
+              (event.works || []).forEach(work => tags.append(make("span", "chip outcome", workTitle(work))));
+              detail.append(tags);
+            }
+          });
+          track.append(marker);
+        });
+        lane.append(track);
+        board.append(lane);
+      });
+      scroll.append(board);
+      panel.append(scroll, detail);
+      const legend = make("div", "chrono-legend");
+      primaryTimelineIds.forEach((id, index) => {
+        const item = make("span");
+        const swatch = make("i");
+        swatch.style.setProperty("--lane-color", timelineColors[index]);
+        item.append(swatch, document.createTextNode(correspondents.find(person => person.id === id).name));
+        legend.append(item);
+      });
+      const rangeLegend = make("span");
+      rangeLegend.append(make("i", "range-key"), document.createTextNode("Durée indiquée dans la source"));
+      legend.append(rangeLegend);
+      panel.append(legend);
+      content.append(panel);
+      content.append(heading("Repères détaillés", `${result.length} repère${result.length === 1 ? "" : "s"} · dates au niveau de précision des sources`));
+      if (!result.length) { content.append(make("div", "empty", "Aucun événement ne correspond à cette recherche.")); return; }
+      const timeline = make("div", "timeline");
+      const grouped = new Map();
+      result.forEach(event => {
+        const year = event.date.slice(0, 4);
+        if (!grouped.has(year)) grouped.set(year, []);
+        grouped.get(year).push(event);
+      });
+      [...grouped.keys()].sort().forEach(year => {
+        const group = make("section", "year-group");
+        group.append(make("h3", "year-title", year));
+        const list = make("div", "event-list");
+        grouped.get(year).forEach(event => {
+          const card = make("article", "event");
+          const date = make("time", "event-date", dateLabel(event));
+          date.dateTime = event.date;
+          card.append(date);
+          const body = make("div");
+          body.append(make("h3", "", event.title), make("p", "", event.text));
+          const tags = chipList((event.people || []).map(personName), "");
+          (event.works || []).forEach(id => tags.append(make("span", "chip outcome", workTitle(id))));
+          body.append(tags);
+          card.append(body);
+          list.append(card);
+        });
+        group.append(list);
+        timeline.append(group);
+      });
+      content.append(timeline);
+    }
+
+    function renderCorrespondents() {
+      const people = correspondents.filter(person =>
+        (state.category === "all" || person.category === state.category) &&
+        matches(`${person.name} ${person.category} ${person.period} ${person.summary}`)
+      ).sort((a, b) => a.name.localeCompare(b.name, "fr"));
+      content.append(heading("Par correspondant", `${people.length} fiche${people.length === 1 ? "" : "s"} · échanges et œuvres associés`));
+      if (!people.length) { content.append(make("div", "empty", "Aucun correspondant ne correspond à cette recherche.")); return; }
+      const grid = make("div", "cards");
+      people.forEach(person => {
+        const card = make("article", "correspondent-card");
+        const top = make("div", "card-top");
+        const titleBlock = make("div");
+        titleBlock.append(make("div", "category-label", person.category), make("h3", "", person.name));
+        top.append(titleBlock);
+        const button = make("button", "details-btn", state.expanded === person.id ? "Masquer" : "Détails");
+        button.type = "button";
+        button.setAttribute("aria-expanded", String(state.expanded === person.id));
+        button.addEventListener("click", () => { state.expanded = state.expanded === person.id ? null : person.id; render(); });
+        top.append(button);
+        card.append(top, make("p", "", person.summary));
+        card.append(chipList([person.period], ""));
+        if (state.expanded === person.id) {
+          const related = make("div", "related");
+          const relatedEvents = events.filter(event => (event.people || []).includes(person.id));
+          const relatedWorks = works.filter(work => work.people.includes(person.id));
+          related.append(make("h4", "", `${relatedEvents.length} repères · ${relatedWorks.length} œuvres/projets associés`));
+          if (relatedWorks.length) related.append(make("p", "", relatedWorks.map(work => work.title).join(" · ")));
+          if (relatedEvents.length) related.append(make("p", "", `Repères : ${relatedEvents.map(dateLabel).join(" · ")}`));
+          card.append(related);
+        }
+        grid.append(card);
+      });
+      content.append(grid);
+    }
+
+    function renderWorks() {
+      const filtered = works.filter(work =>
+        (state.status === "all" || work.status === state.status) &&
+        matches(`${work.title} ${work.formation} ${work.approaches} ${work.outcome} ${work.people.map(personName).join(" ")}`)
+      ).sort((a, b) => a.title.localeCompare(b.title, "fr"));
+      content.append(heading("Œuvres et projets", `${filtered.length} entrée${filtered.length === 1 ? "" : "s"} · sort tel qu’il ressort des documents consultés`));
+      if (!filtered.length) { content.append(make("div", "empty", "Aucune œuvre ne correspond à cette recherche.")); return; }
+      const wrap = make("div", "works-wrap");
+      const table = make("table");
+      const thead = make("thead");
+      const header = make("tr");
+      ["Œuvre", "Formation / détails", "Démarches", "Sort documenté"].forEach(label => header.append(make("th", "", label)));
+      thead.append(header);
+      const tbody = make("tbody");
+      filtered.forEach(work => {
+        const row = make("tr");
+        row.append(make("td", "", work.title), make("td", "", work.formation), make("td", "", work.approaches));
+        const statusCell = make("td");
+        const badge = make("span", `status${work.kind ? ` ${work.kind}` : ""}`, work.status);
+        statusCell.append(badge, make("div", "", work.outcome));
+        row.append(statusCell);
+        tbody.append(row);
+      });
+      table.append(thead, tbody);
+      wrap.append(table);
+      content.append(wrap);
+    }
+
+    function render() {
+      renderFilters();
+      content.replaceChildren();
+      if (state.view === "overview") renderOverview();
+      if (state.view === "timeline") renderTimeline();
+      if (state.view === "correspondents") renderCorrespondents();
+      if (state.view === "works") renderWorks();
+    }
+
+    document.querySelectorAll(".nav button").forEach(button => {
+      button.addEventListener("click", () => {
+        state.view = button.dataset.view;
+        state.person = "all";
+        state.category = "all";
+        state.status = "all";
+        document.querySelectorAll(".nav button").forEach(tab => tab.setAttribute("aria-selected", String(tab === button)));
+        render();
+      });
+    });
+    search.addEventListener("input", () => { state.query = search.value.trim(); render(); });
+    document.querySelector(".brand").addEventListener("click", event => {
+      event.preventDefault();
+      state.view = "overview";
+      document.querySelectorAll(".nav button").forEach(tab => tab.setAttribute("aria-selected", String(tab.dataset.view === "overview")));
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
